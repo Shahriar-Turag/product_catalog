@@ -1,0 +1,21 @@
+// Russian locale formatting utilities
+
+export const formatPrice = (price: number): string => {
+	return new Intl.NumberFormat('ru-RU', {
+		style: 'currency',
+		currency: 'RUB',
+		minimumFractionDigits: 0,
+		maximumFractionDigits: 0,
+	}).format(price);
+};
+
+export const formatDate = (dateString: string): string => {
+	const date = new Date(dateString);
+	return new Intl.DateTimeFormat('ru-RU', {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+		hour: '2-digit',
+		minute: '2-digit',
+	}).format(date);
+};
